@@ -385,7 +385,7 @@ def uncompress_image(compressed_image):
     :return: OpenCV image
     :rtype: numpy.array
     """
-    np_arr = np.fromstring(compressed_image, np.uint8)
+    np_arr = np.frombuffer(compressed_image, np.uint8)
     return cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
 
 
