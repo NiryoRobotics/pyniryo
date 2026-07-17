@@ -559,7 +559,7 @@ class NiryoRobot(object):
         :return: ``True`` if learning mode is on
         :rtype: bool
         """
-        return self.__str_to_bool(self.__send_n_receive(Command.GET_LEARNING_MODE))
+        return self.__send_n_receive(Command.GET_LEARNING_MODE)
 
     @learning_mode.setter
     def learning_mode(self, value):
