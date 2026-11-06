@@ -2259,7 +2259,29 @@ class NiryoRobot(object):
         self.__send_n_receive(Command.DELETE_WORKSPACE, workspace_name)
 
     def get_workspace_poses(self, workspace_name):
-        raise NotImplementedError
+        """
+        Get the poses used to create the workspace from robot's memory.
+        Note that a workspace created with points will return no poses.
+
+        :param workspace_name: the workspace name
+        :type workspace_name: str
+        :rtype: List[PoseObject]
+        """
+        self.__check_type(workspace_name, str)
+        data = self.__send_n_receive(Command.GET_WORKSPACE_POSES, workspace_name)
+        poses = [PoseObject.from_dict(p) for p in data]
+        return poses
+
+    def get_workspace_points(self, workspace_name):
+        """
+        Get the poses used to create the workspace from robot's memory.
+
+        :param workspace_name: the workspace name
+        :type workspace_name: str
+        :rtype: List[List[float]]
+        """
+        self.__check_type(workspace_name, str)
+        return self.__send_n_receive(Command.GET_WORKSPACE_POINTS, workspace_name)
 
     def get_workspace_ratio(self, workspace_name):
         """
