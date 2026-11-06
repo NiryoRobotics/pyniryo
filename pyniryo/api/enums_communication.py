@@ -276,6 +276,8 @@ class Command(Enum):
     DELETE_WORKSPACE = 222
     GET_WORKSPACE_RATIO = 223
     GET_WORKSPACE_LIST = 224
+    GET_WORKSPACE_POSES = 225
+    GET_WORKSPACE_POINTS = 226
 
     SET_IMAGE_BRIGHTNESS = 230
     SET_IMAGE_CONTRAST = 231
@@ -313,4 +315,3 @@ class Command(Enum):
 class LengthUnit(Enum):
     METERS = 0
     MILLIMETERS = 1
-
