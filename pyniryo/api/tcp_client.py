@@ -2260,12 +2260,20 @@ class NiryoRobot(object):
 
     def get_workspace_poses(self, workspace_name):
         """
-        Get the poses used to create the workspace from robot's memory.
-        Note that a workspace created with points will return no poses.
+        Get the 4 robot poses used to create the workspace, in the order given at creation.
+        A workspace created from points has no poses and returns an empty list:
+        use get_workspace_points to get its corners.
+
+        Example: ::
+
+            robot.save_workspace_from_robot_poses("ws", pose_1, pose_2, pose_3, pose_4)
+            poses = robot.get_workspace_poses("ws")  # [pose_1, pose_2, pose_3, pose_4]
 
         :param workspace_name: the workspace name
         :type workspace_name: str
+        :return: the 4 poses ([] for a workspace created from points)
         :rtype: List[PoseObject]
+        :raises NiryoRobotException: if no workspace has this name
         """
         self.__check_type(workspace_name, str)
         data = self.__send_n_receive(Command.GET_WORKSPACE_POSES, workspace_name)
@@ -2274,11 +2282,13 @@ class NiryoRobot(object):
 
     def get_workspace_points(self, workspace_name):
         """
-        Get the poses used to create the workspace from robot's memory.
+        Get the 4 corners of the workspace from robot's memory, the origin first.
 
         :param workspace_name: the workspace name
         :type workspace_name: str
+        :return: the 4 corners [x, y, z]
         :rtype: List[List[float]]
+        :raises NiryoRobotException: if no workspace has this name
         """
         self.__check_type(workspace_name, str)
         return self.__send_n_receive(Command.GET_WORKSPACE_POINTS, workspace_name)
