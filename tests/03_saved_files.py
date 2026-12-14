@@ -243,8 +243,25 @@ class Test04Workspaces(BaseTestTcpApi):
     def test_030_get_workspace_poses(self):
         for ix, _ in enumerate(self.poses):
             ws_name = f'test_poses_workspace_{ix}'
-            with self.assertRaises(NotImplementedError):
-                poses = self.niryo_robot.get_workspace_poses(ws_name)
+            poses = self.niryo_robot.get_workspace_poses(ws_name)
+            self.assertEqual(len(poses), 4)
+            for pose in poses:
+                self.assertIsInstance(pose, PoseObject)
+
+        for ix, _ in enumerate(self.points):
+            ws_name = f'test_points_workspace_{ix}'
+            self.assertEqual(self.niryo_robot.get_workspace_poses(ws_name), [])
+
+    def test_035_get_workspace_points(self):
+        ws_names = [f'test_poses_workspace_{ix}' for ix in range(len(self.poses))]
+        ws_names += [f'test_points_workspace_{ix}' for ix in range(len(self.points))]
+        for ws_name in ws_names:
+            points = self.niryo_robot.get_workspace_points(ws_name)
+            self.assertEqual(len(points), 4)
+            for point in points:
+                self.assertEqual(len(point), 3)
+                for coordinate in point:
+                    self.assertIsInstance(coordinate, float)
 
     def test_040_get_workspace_ratio(self):
         for ix, poses in enumerate(self.poses):
