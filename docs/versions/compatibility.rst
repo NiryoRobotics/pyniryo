@@ -26,6 +26,12 @@ Versions compatibility
       - ≥5.5.0
       - ``Ned2``, ``Ned3Pro``
 
+.. note::
+   Some features of PyNiryo 1.3.0 require a robot system version ≥6.2.0:
+
+   * The multithreading and asynchronous modes (see :doc:`/api/multithreading_asynchronous`). They are disabled by default and must not be enabled on an older robot system.
+   * :meth:`~.api.tcp_client.NiryoRobot.get_workspace_poses` and :meth:`~.api.tcp_client.NiryoRobot.get_workspace_points`.
+
 .. warning::
    Starting PyNiryo 1.2.0, the positions are no longer arrays of float but classes instead. The primary goal of this is to allow us have a better control on the robot positions.
    Since we are able to differenciate poses from joints, the api becomes more easy to use as you can use the functions without worrying about the type of pose you're using.
